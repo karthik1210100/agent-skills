@@ -36,6 +36,7 @@ These are written in the portable `SKILL.md` format, so the same files work acro
 | **[rails-service-object](skills/rails-service-object/SKILL.md)** | Put business logic in a named operation — one verb, one `call`, a `ServiceResult` whose errors use the stack's shared `{ field, detail }` shape, writes in one transaction and side effects after commit, tested without HTTP. |
 | **[rails-safe-migration](skills/rails-safe-migration/SKILL.md)** | Change the schema without downtime — expand → migrate → contract, concurrent indexes, constraints added `NOT VALID` then validated, two-deploy column removal, batched backfills, and a migrate → rollback → migrate proof. |
 | **[rails-sidekiq-job](skills/rails-sidekiq-job/SKILL.md)** | Write a Sidekiq background job that is safe to run more than once — enqueue ids not objects, a thin worker, an idempotency guard, a deliberate retry/backoff policy, locking for money and external calls, and a spec that proves a second run is a no-op. |
+| **[rails-webhook-receiver](skills/rails-webhook-receiver/SKILL.md)** | Receive third-party webhooks safely — signature checked on the raw body with a replay window, a unique event id so retried deliveries are no-ops, a fast `200`, and an idempotent job that doesn't trust arrival order. |
 | **[react-data-hook](skills/react-data-hook/SKILL.md)** | Fetch server data in React + TypeScript the right way — a typed, cancellable custom hook with loading/error/data states, `AbortController` cleanup, and no updates after unmount. |
 | **[react-form](skills/react-form/SKILL.md)** | Build a React + TypeScript form that submits to an API — explicit submit states, no double-posting, client validation, and server `422` field errors mapped back onto the inputs, accessibly. The write-side twin of `react-data-hook`. |
 
@@ -71,6 +72,7 @@ npx skills add https://github.com/karthik1210100/agent-skills --skill rails-api-
 npx skills add https://github.com/karthik1210100/agent-skills --skill rails-service-object
 npx skills add https://github.com/karthik1210100/agent-skills --skill rails-safe-migration
 npx skills add https://github.com/karthik1210100/agent-skills --skill rails-sidekiq-job
+npx skills add https://github.com/karthik1210100/agent-skills --skill rails-webhook-receiver
 npx skills add https://github.com/karthik1210100/agent-skills --skill react-data-hook
 npx skills add https://github.com/karthik1210100/agent-skills --skill react-form
 ```
