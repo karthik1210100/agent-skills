@@ -2,7 +2,7 @@
 name: react-data-hook
 description: Use when fetching server data in a React + TypeScript component — writing or reviewing a data-fetching custom hook with typed responses, loading/error state, request cancellation, and no state updates after unmount, or replacing an ad-hoc useEffect + fetch. Triggers on "fetch data in React", "useEffect fetch", "loading state", "custom hook", "API call in a component", "useFetch", "race condition in fetch", "cancel request on unmount".
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # React Data Hook
@@ -23,7 +23,7 @@ If the project already uses **TanStack Query (React Query)** or **SWR**, use it 
 ```tsx
 const { data, isLoading, error } = useQuery({
   queryKey: ["article", id],
-  queryFn: ({ signal }) => fetchArticle(id, signal),
+  queryFn: ({ signal }) => fetchArticle(id, signal), // a typed function from your API client (see typescript-api-client)
 });
 ```
 

@@ -2,7 +2,7 @@
 name: react-form
 description: Use when building or reviewing a React + TypeScript form that writes to an API — a create or edit form, controlled inputs, client-side validation, submit/loading/disabled states, mapping server validation errors back onto fields, or its test. Use this whenever the user mentions a form, "submit", a "create/edit page", "validation", "controlled input", react-hook-form, zod, "POST from React", or handling a 422 / field errors from an API — even if they don't say the word "form".
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # React Form
@@ -94,7 +94,7 @@ function mapServerErrors(body: { errors: { field?: string; detail: string }[] })
 }
 ```
 
-This is why a consistent error shape across the stack matters: the form consumes exactly what the endpoint produces.
+This is why a consistent error shape across the stack matters: the form consumes exactly what the endpoint produces. If the app sends its calls through a shared client (`typescript-api-client`), `ApiError.fieldErrors()` already does this mapping for you.
 
 ## Render fields, states, and accessible errors
 

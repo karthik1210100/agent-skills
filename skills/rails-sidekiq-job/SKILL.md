@@ -2,7 +2,7 @@
 name: rails-sidekiq-job
 description: Use when adding, changing, or reviewing a Ruby on Rails background job — a Sidekiq worker or ActiveJob, what to enqueue, idempotency, retry and backoff policy, scheduling, or its spec. Triggers on "background job", "Sidekiq worker", "perform_async", "perform_later", "retries", "idempotent job", "enqueue", "move this off the request", or any work on an app/workers/*_worker.rb or app/jobs/*_job.rb.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Rails Sidekiq Job
@@ -46,7 +46,7 @@ class OrderConfirmationWorker
 end
 ```
 
-The worker loads, guards, and delegates. If `perform` grows an `if`/`case` over business rules, extract a service object and call it.
+The worker loads, guards, and delegates. If `perform` grows an `if`/`case` over business rules, extract a service object (see `rails-service-object`) and call it.
 
 ## 3. Make it idempotent (it will run more than once)
 
@@ -61,7 +61,7 @@ def perform(order_id)
   order = Order.find(order_id)
   Order.transaction do
     locked = order.lock!                        # SELECT ... FOR UPDATE
-    return if locked.confirmation_sent?
+    next if locked.confirmation_sent?           # `next` exits the transaction block normally
     OrderConfirmation.new(locked).deliver
     locked.update!(confirmation_sent_at: Time.current)
   end

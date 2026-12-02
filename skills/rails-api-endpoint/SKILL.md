@@ -2,7 +2,7 @@
 name: rails-api-endpoint
 description: Use when adding, changing, or reviewing a Ruby on Rails JSON API endpoint — a new controller action, route wiring, strong params, serialization, authorization, error handling, pagination, or its request spec. Triggers on "add an endpoint", "new Rails API action", "render json", "serializer", "strong params", "Pundit policy", "request spec", or any work on an app/controllers/*_controller.rb that answers JSON.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Rails API Endpoint
@@ -70,7 +70,7 @@ module Api
 end
 ```
 
-Everything here is loading, authorizing, rendering. If a method grows an `if`/`case` over business rules, extract a service object.
+Everything here is loading, authorizing, rendering. If a method grows an `if`/`case` over business rules, extract a service object (see `rails-service-object`).
 
 ## 3. Whitelist input with strong params
 

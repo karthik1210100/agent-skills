@@ -41,7 +41,26 @@ These are written in the portable `SKILL.md` format, so the same files work acro
 | **[react-data-hook](skills/react-data-hook/SKILL.md)** | Fetch server data in React + TypeScript the right way — a typed, cancellable custom hook with loading/error/data states, `AbortController` cleanup, and no updates after unmount. |
 | **[react-form](skills/react-form/SKILL.md)** | Build a React + TypeScript form that submits to an API — explicit submit states, no double-posting, client validation, and server `422` field errors mapped back onto the inputs, accessibly. The write-side twin of `react-data-hook`. |
 
-Together they cover a feature end to end: a clean API and safe background work on the server, and a correct way to read and write it from the client. The error shape `rails-api-endpoint` returns is exactly the one `react-form` consumes — the skills are designed to interlock.
+### How they fit together
+
+```
+  react-data-hook ──┐
+  react-form ───────┤        read and write: cancellable, errors land on fields
+                    ▼
+  typescript-api-client      one seam: auth, runtime schema checks, one ApiError
+                    │
+                    │  HTTP · errors: [{ field, detail }]
+                    ▼
+  rails-api-endpoint         thin, authorized, one success and one error shape
+                    │
+                    ▼
+  rails-service-object ──after commit──▶ rails-sidekiq-job ◀── rails-webhook-receiver ◀── provider
+                    │
+                    ▼
+  rails-safe-migration       the schema underneath, changed without downtime
+```
+
+One error shape runs through the whole stack. A validation failure or a `ServiceResult` failure leaves `rails-api-endpoint` as `{ errors: [{ field, detail }] }`, `typescript-api-client` carries it as an `ApiError`, and `react-form` puts each message back on the input that caused it. The skills are designed to interlock: install the ones for your side of the stack, or all of them.
 
 ## How it works
 
@@ -111,6 +130,16 @@ Focused, opinionated instructions. Short, high-signal, with a checklist.
 ```
 
 The `description` is the most important line — it's how the agent decides to load the skill, so make it concrete and list the phrases that should trigger it.
+
+For the body, the newer skills (`rails-service-object`, `rails-safe-migration`, `rails-webhook-receiver`, `typescript-api-client`) follow an anatomy worth copying:
+
+| Section | Why it's there |
+|---|---|
+| **Principles** | The three or four rules everything else follows from, each with its reason. |
+| **0. Read the app first** | Commands that find the project's existing convention, so the agent extends it instead of inventing a second one. |
+| **Numbered steps, each ending in *Done when:*** | A check the agent can actually run, so no step is declared finished early. |
+| **Stop and ask** | The decisions that belong to a human: destructive changes, security choices, new dependencies. |
+| **Common mistakes · Checklist · Report back** | What the playbook prevents, the final gate, and what the agent tells you when it's done. |
 
 ## License
 
